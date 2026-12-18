@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a4d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Consultório • Meiriele</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#1f3a4d;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F4F2ED;opacity:0;transition:opacity .3s}
+  iframe.on{opacity:1}
+  .splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#ead9b5;font:500 14px system-ui,sans-serif;transition:opacity .3s}
+  .splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .splash .b{width:120px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+  .splash .b i{position:absolute;height:100%;width:40%;background:#C9A96E;animation:l 1s ease-in-out infinite}
+  @keyframes l{from{left:-40%}to{left:100%}}
+  .ajuda{display:none;text-align:center;max-width:300px;line-height:1.45;color:#dfe6eb}
+  .ajuda a{display:inline-block;margin-top:12px;background:#C9A96E;color:#16293a;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px}
+  .off{display:none;text-align:center;color:#dfe6eb}
+</style>
+</head>
+<body>
+<div class="splash" id="sp">
+  <img src="icon-192.png" alt="">
+  <div class="b"><i></i></div>
+  <div class="ajuda" id="aj">Se o app não abrir, entre na sua conta Google uma vez pelo navegador e volte aqui.<br><a id="lk" target="_blank" rel="noopener">Entrar e abrir</a></div>
+  <div class="off" id="off">Sem conexão com a internet.<br>Conecte-se e toque para tentar de novo.</div>
+</div>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycbzGHM2XckgwH7BThEnX0qT79iMpl8PEuzBwLHN4mmqJigxT4o3GZXhMoaY7qOV6V01t/exec';
+  document.getElementById('lk').href = APP;
+  function abrir() {
+    if (!navigator.onLine) { document.getElementById('off').style.display = 'block'; document.body.onclick = function () { location.reload(); }; return; }
+    var f = document.createElement('iframe');
+    f.src = APP;
+    f.allow = 'clipboard-write; fullscreen';
+    f.onload = function () { f.classList.add('on'); setTimeout(function () { document.getElementById('sp').style.opacity = 0; }, 400); };
+    document.body.appendChild(f);
+    setTimeout(function () { if (!f.classList.contains('on')) document.getElementById('aj').style.display = 'block'; }, 9000);
+  }
+  abrir();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
